@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script';"
+  />
+  <title>Tap the Dot — Complete Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="game.js"></script>
+</head>
+<body data-theme="midnight">
+  <main class="game-card">
+    <!-- Animated Splash Intro (Logo + Bouncing Dot + Ripples) -->
+    <div id="splash-screen" role="button" tabindex="0" aria-label="Tap the Dot intro animation, tap to continue">
+      <div class="splash-stage" aria-hidden="true">
+        <span class="splash-ripple r1"></span>
+        <span class="splash-ripple r2"></span>
+        <div class="splash-logo-box">
+          <svg class="brand-logo-svg" viewBox="0 0 96 96" aria-hidden="true">
+            <rect x="6" y="6" width="84" height="84" rx="26" fill="var(--surface)" stroke="var(--accent)" stroke-opacity="0.38" stroke-width="2.5"/>
+            <circle cx="48" cy="48" r="30" fill="none" stroke="var(--accent)" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="6 5"/>
+            <circle cx="48" cy="48" r="21" fill="none" stroke="var(--accent)" stroke-opacity="0.48" stroke-width="2"/>
+            <line x1="48" y1="13" x2="48" y2="20" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="48" y1="76" x2="48" y2="83" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="13" y1="48" x2="20" y2="48" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="76" y1="48" x2="83" y2="48" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="splash-dot-actor"></span>
+        <span class="splash-dot-shadow"></span>
+      </div>
+      <div class="splash-title">Tap the Dot</div>
+      <div class="splash-tagline">Fast reflexes. Clean focus.</div>
+      <div class="splash-skip">Tap anywhere to continue</div>
+    </div>
+
+    <section id="intro-screen" aria-label="Game main menu">
+      <div class="intro-logo-wrap" aria-hidden="true">
+        <div class="intro-logo-float">
+          <svg class="brand-logo-svg" viewBox="0 0 96 96" aria-hidden="true">
+            <defs>
+              <radialGradient id="logoDotGrad" cx="32%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="var(--dot-light)"/>
+                <stop offset="100%" stop-color="var(--dot-dark)"/>
+              </radialGradient>
+            </defs>
+            <rect x="6" y="6" width="84" height="84" rx="26" fill="var(--surface)" stroke="var(--accent)" stroke-opacity="0.38" stroke-width="2.5"/>
+            <circle cx="48" cy="48" r="30" fill="none" stroke="var(--accent)" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="6 5"/>
+            <circle cx="48" cy="48" r="21" fill="none" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="2"/>
+            <line x1="48" y1="13" x2="48" y2="20" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="48" y1="76" x2="48" y2="83" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="13" y1="48" x2="20" y2="48" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="76" y1="48" x2="83" y2="48" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="48" cy="48" r="15" fill="url(#logoDotGrad)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="intro-emblem-shadow"></div>
+      </div>
+      <h1 class="intro-title">Tap the Dot</h1>
+      <p class="intro-subtitle">Fast reflexes. Clean focus.</p>
+      <nav class="intro-menu" aria-label="Main menu actions">
+        <button id="intro-start-btn" class="intro-btn intro-btn-primary" type="button">Start Game</button>
+        <button id="intro-lb-btn" class="intro-btn intro-btn-secondary" type="button">See Leaderboard</button>
+        <button id="intro-options-btn" class="intro-btn intro-btn-secondary" type="button">Options</button>
+        <button id="intro-settings-btn" class="intro-btn intro-btn-secondary" type="button">Settings</button>
+      </nav>
+      <div class="intro-footer-row">
+        <div id="intro-meta" class="intro-meta">Mode: Normal · Solo · Pixel Blue</div>
+        <button id="replay-intro-btn" class="text-link-btn" type="button">Replay Intro</button>
+      </div>
+    </section>
+
+    <div id="game-view" class="view-hidden">
+      <header class="header">
+        <div class="header-brand">
+          <svg class="header-logo-mini" viewBox="0 0 96 96" aria-hidden="true">
+            <rect x="6" y="6" width="84" height="84" rx="26" fill="var(--surface)" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="3"/>
+            <circle cx="48" cy="48" r="24" fill="none" stroke="var(--accent)" stroke-opacity="0.42" stroke-width="3"/>
+            <circle cx="48" cy="48" r="14" fill="var(--dot-dark)" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3"/>
+          </svg>
+          <div class="title-group">
+            <h1>Tap the Dot</h1>
+            <span id="mode-status-badge" class="step-badge">Normal · Solo</span>
+          </div>
+        </div>
+        <div class="header-controls">
+          <button id="menu-btn" class="icon-btn" type="button" aria-label="Main Menu" title="Main Menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+          </button>
+          <button id="open-options-btn" class="icon-btn" type="button" aria-label="Game Options" title="Options">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+          </button>
+          <button id="open-settings-btn" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+          <button id="mute-btn" class="icon-btn" type="button" aria-pressed="false" aria-label="Toggle Sound" title="Sound: On">
+            <svg id="mute-icon-on" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <svg id="mute-icon-off" class="view-hidden" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+          </button>
+          <button id="help-btn" class="icon-btn" type="button" aria-label="How to play" title="How to Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+        </div>
+      </header>
+      <span id="turn-badge" class="hidden">Player 1's Turn</span>
+
+      <section class="hud" aria-label="Game stats">
+        <div class="stats-group">
+          <div>
+            <div class="stat-label">Score</div>
+            <div id="score" class="stat-value">0</div>
+          </div>
+          <div>
+            <div class="stat-label">Best</div>
+            <div id="best-score" class="stat-value best">0</div>
+          </div>
+          <div>
+            <div class="stat-label">Time</div>
+            <div id="timer" class="stat-value">30s</div>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="pause-btn" class="action-btn" type="button" disabled>Pause</button>
+          <button id="reset-btn" class="action-btn" type="button">Reset</button>
+        </div>
+      </section>
+
+      <div class="sub-hud" aria-label="Streak, speed, and accuracy">
+        <div class="streak-wrap">
+          <span>Streak: <strong id="streak">0</strong></span>
+          <span id="multiplier-pill" class="hidden">2x POINTS</span>
+        </div>
+        <div class="precision-group">
+          <span>Avg: <strong id="avg-speed">--</strong></span>
+          <span>Accuracy: <strong id="accuracy">100%</strong></span>
+        </div>
+      </div>
+
+      <section id="board" aria-label="Game board">
+        <div id="toast" role="status" aria-live="polite"></div>
+
+        <div id="dot-shadow" aria-hidden="true"></div>
+        <button id="dot" type="button" aria-label="Target dot"></button>
+        <button id="decoy" class="hidden" type="button" aria-label="Decoy dot, avoid tapping">✕</button>
+        <button id="powerup" class="hidden" type="button" aria-label="Time boost power-up, adds 3 seconds">+3s</button>
+
+        <div id="pause-overlay" class="board-overlay hidden" role="dialog" aria-modal="true" aria-label="Game paused">
+          <h2>Paused</h2>
+          <p>Take a breather—press Resume when you're ready.</p>
+          <button id="resume-btn" class="primary-btn" type="button">Resume</button>
+        </div>
+
+        <div id="overlay" class="board-overlay hidden" role="dialog" aria-modal="true" aria-label="Game over">
+          <h2 id="overlay-title">Time's Up!</h2>
+          <span id="record-badge" class="hidden">New Best Score!</span>
+          <p id="overlay-subtitle">You scored <span id="final-score">0</span> points on <span id="final-mode">Normal</span>.</p>
+          <div id="versus-summary" class="versus-summary hidden">
+            <div id="p1-card" class="versus-card">
+              <div class="versus-card-label">Player 1</div>
+              <div id="p1-score" class="versus-card-score">0</div>
+              <div id="p1-meta" class="versus-card-meta">100% · --</div>
+            </div>
+            <div id="p2-card" class="versus-card">
+              <div class="versus-card-label">Player 2</div>
+              <div id="p2-score" class="versus-card-score">0</div>
+              <div id="p2-meta" class="versus-card-meta">100% · --</div>
+            </div>
+          </div>
+          <div id="summary-pills" class="summary-pills">
+            <span class="summary-pill">Accuracy: <span id="final-accuracy">100%</span></span>
+            <span class="summary-pill">Best Streak: <span id="final-streak">0</span></span>
+            <span class="summary-pill">Avg: <span id="final-avg-speed">--</span></span>
+            <span class="summary-pill">Fastest: <span id="final-fastest">--</span></span>
+          </div>
+          <div class="overlay-actions">
+            <button id="play-again-btn" class="primary-btn" type="button">Play Again</button>
+            <button id="share-btn" class="secondary-btn" type="button">Copy Score</button>
+          </div>
+        </div>
+      </section>
+
+      <p id="hint" class="hint">Tap the dot to start! Tap ? anytime for rules.</p>
+
+      <section class="panel" aria-label="Top 5 scores">
+        <div class="panel-header">
+          <span id="leaderboard-title" class="panel-title">Top 5 · Normal</span>
+          <button id="clear-lb-btn" type="button">Clear</button>
+        </div>
+        <ol id="leaderboard-list"></ol>
+      </section>
+
+      <section class="panel" aria-label="Achievements">
+        <div class="panel-header">
+          <span id="achievements-title" class="panel-title">Achievements · 0 / 8</span>
+        </div>
+        <div id="achievements-grid"></div>
+      </section>
+
+      <section class="panel" aria-label="All-time career stats">
+        <div class="panel-header">
+          <span class="panel-title">Career Stats</span>
+          <button id="reset-stats-btn" class="panel-action-btn" type="button">Reset Stats</button>
+        </div>
+        <div id="career-grid">
+          <div class="career-box">
+            <div id="career-rounds" class="career-val">0</div>
+            <div class="career-label">Rounds</div>
+          </div>
+          <div class="career-box">
+            <div id="career-hits" class="career-val">0</div>
+            <div class="career-label">Total Hits</div>
+          </div>
+          <div class="career-box">
+            <div id="career-streak" class="career-val">0</div>
+            <div class="career-label">Best Streak</div>
+          </div>
+          <div class="career-box">
+            <div id="career-fastest" class="career-val">--</div>
+            <div class="career-label">Fastest Tap</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="help-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-title">How to Play Tap the Dot</h2>
+        <button id="close-help-btn" class="modal-close" type="button">Close</button>
+      </div>
+      <div class="legend-list">
+        <div class="legend-item">
+          <span class="mini-dot target" aria-hidden="true"></span>
+          <div><strong>Target Dot (+1 pt):</strong> Tap quickly—it shrinks as your hits climb.</div>
+        </div>
+        <div class="legend-item">
+          <span class="mini-dot golden" aria-hidden="true"></span>
+          <div><strong>Golden Bonus (+3 pts):</strong> Worth triple base points (up to +6 with 2x!).</div>
+        </div>
+        <div class="legend-item">
+          <span class="mini-dot decoy" aria-hidden="true">✕</span>
+          <div><strong>Decoy Trap (-2 pts):</strong> Avoid tapping—breaks your streak and shakes the board.</div>
+        </div>
+        <div class="legend-item">
+          <span class="mini-dot powerup" aria-hidden="true">+3s</span>
+          <div><strong>Time Boost (+3s):</strong> Grab it mid-round to add 3 extra seconds to the clock.</div>
+        </div>
+      </div>
+
+      <div class="modal-section-title">Scoring &amp; Modes</div>
+      <ul class="modal-tips">
+        <li>Hit <strong>5 dots in a row</strong> without missing to activate the <strong>2x POINTS</strong> multiplier.</li>
+        <li><strong>Daily</strong> uses today's date seed so everyone gets the exact same dot sequence.</li>
+        <li><strong>Custom</strong> lets you dial in round time, dot size, and decoy chance.</li>
+        <li><strong>2P Pass &amp; Play</strong> pits Player 1 vs Player 2 on the same ruleset.</li>
+      </ul>
+
+      <div class="modal-section-title">Keyboard Shortcuts</div>
+      <ul class="modal-tips">
+        <li><span class="kbd">P</span> Pause or resume &nbsp;·&nbsp; <span class="kbd">R</span> Reset round</li>
+        <li><span class="kbd">H</span> or <span class="kbd">?</span> Open/close Help &nbsp;·&nbsp; <span class="kbd">Esc</span> Close modal</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Leaderboard Modal -->
+  <div id="leaderboard-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lb-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="lb-modal-title">Leaderboard</h2>
+        <button id="close-lb-modal-btn" class="modal-close" type="button">Close</button>
+      </div>
+      <div id="modal-lb-tabs" class="seg-pills" role="group" aria-label="Leaderboard mode filter">
+        <button class="seg-pill" type="button" data-lb-mode="easy">Easy</button>
+        <button class="seg-pill active" type="button" data-lb-mode="normal">Normal</button>
+        <button class="seg-pill" type="button" data-lb-mode="hard">Hard</button>
+        <button class="seg-pill" type="button" data-lb-mode="daily">Daily</button>
+        <button class="seg-pill" type="button" data-lb-mode="custom">Custom</button>
+      </div>
+      <ol id="modal-lb-list" class="modal-lb-list"></ol>
+      <div class="modal-footer-row">
+        <button id="modal-clear-lb-btn" class="panel-action-btn" type="button">Clear Mode</button>
+        <button id="lb-play-btn" class="primary-btn" type="button">Play Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Options Modal -->
+  <div id="options-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="options-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="options-modal-title">Game Options</h2>
+        <button id="close-options-modal-btn" class="modal-close" type="button">Close</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Difficulty Mode</div>
+        <div id="opt-mode-pills" class="seg-pills" role="group" aria-label="Choose mode">
+          <button class="seg-pill" type="button" data-opt-mode="easy">Easy</button>
+          <button class="seg-pill active" type="button" data-opt-mode="normal">Normal</button>
+          <button class="seg-pill" type="button" data-opt-mode="hard">Hard</button>
+          <button class="seg-pill" type="button" data-opt-mode="daily">Daily</button>
+          <button class="seg-pill" type="button" data-opt-mode="custom">Custom</button>
+        </div>
+        <div id="custom-panel" class="hidden" aria-label="Custom mode settings">
+          <label class="slider-field">
+            <span class="slider-label">Time <strong id="custom-time-val">30s</strong></span>
+            <input id="custom-time" type="range" min="10" max="60" step="5" value="30" />
+          </label>
+          <label class="slider-field">
+            <span class="slider-label">Dot Size <strong id="custom-size-val">56px</strong></span>
+            <input id="custom-size" type="range" min="32" max="76" step="4" value="56" />
+          </label>
+          <label class="slider-field">
+            <span class="slider-label">Decoys <strong id="custom-decoy-val">30%</strong></span>
+            <input id="custom-decoy" type="range" min="0" max="80" step="10" value="30" />
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Match Format</div>
+        <div class="seg-pills" role="group" aria-label="Choose players">
+          <button id="opt-solo-btn" class="seg-pill active" type="button">Solo</button>
+          <button id="opt-versus-btn" class="seg-pill" type="button">2P Pass &amp; Play</button>
+        </div>
+      </div>
+
+      <div class="modal-footer-row">
+        <button id="opt-help-btn" class="secondary-btn" type="button">How to Play</button>
+        <button id="opt-start-btn" class="primary-btn" type="button">Start Game</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (Game Settings, Visual, Sound Effects) -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">Settings</h2>
+        <button id="close-settings-modal-btn" class="modal-close" type="button">Close</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Game Settings</div>
+        <label class="setting-row">
+          <span>Shrinking Target<span class="setting-row-sub">Dot gets smaller as you score</span></span>
+          <span class="toggle-switch">
+            <input id="set-shrink" type="checkbox" checked />
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+        <label class="setting-row">
+          <span>Decoy Traps<span class="setting-row-sub">Spawn ✕ traps that subtract 2 pts</span></span>
+          <span class="toggle-switch">
+            <input id="set-decoys" type="checkbox" checked />
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+        <label class="setting-row">
+          <span>Time Boost Power-ups<span class="setting-row-sub">Spawn +3s icy bonus orbs</span></span>
+          <span class="toggle-switch">
+            <input id="set-powerups" type="checkbox" checked />
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Visual</div>
+        <div class="setting-row setting-row-column">
+          <span>Color Theme</span>
+          <div id="set-theme-pills" class="seg-pills" role="group" aria-label="Color theme">
+            <button class="seg-pill active" type="button" data-theme-key="midnight">Pixel Blue</button>
+            <button class="seg-pill" type="button" data-theme-key="neon">Amethyst</button>
+            <button class="seg-pill" type="button" data-theme-key="forest">Sage</button>
+          </div>
+        </div>
+        <label class="setting-row">
+          <span>Particle Bursts<span class="setting-row-sub">Spark effects on hits &amp; records</span></span>
+          <span class="toggle-switch">
+            <input id="set-particles" type="checkbox" checked />
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+        <label class="setting-row">
+          <span>Board Shake &amp; Flash<span class="setting-row-sub">Visual feedback on misses &amp; decoys</span></span>
+          <span class="toggle-switch">
+            <input id="set-shake" type="checkbox" checked />
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+        <label class="setting-row">
+          <span>Floating Score Popups<span class="setting-row-sub">Show +1, +6!, and Miss text</span></span>
+          <span class="toggle-switch">
+            <input id="set-poptext" type="checkbox" checked />
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Sound Effects</div>
+        <label class="setting-row">
+          <span>Enable Sound Effects</span>
+          <span class="toggle-switch">
+            <input id="set-sound" type="checkbox" checked />
+            <span class="toggle-track"></span>
+          </span>
+        </label>
+        <div class="setting-row setting-row-column-tight">
+          <span>Volume</span>
+          <div class="volume-row">
+            <input id="set-volume" type="range" min="0" max="100" step="5" value="100" aria-label="Sound volume" />
+            <span id="set-volume-val" class="volume-val">100%</span>
+            <button id="test-sound-btn" class="seg-pill" type="button">Test</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
