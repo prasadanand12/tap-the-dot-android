@@ -1,0 +1,24 @@
+# Gradle & build artifacts
+.gradle/
+build/
+app/build/
+captures/
+*.aab
+*.apk
+*.ap_
+*.dex
+
+# Keystores & signing credentials (NEVER commit to source control)
+keystore/
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+local.properties
+
+# IDE & OS metadata
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

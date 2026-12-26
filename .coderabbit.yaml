@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: assertive
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "**/*.kt"
+      instructions: "Audit WebView security configuration, URL/origin validation, Intent/URI handling, Play Store release hardening, R8/ProGuard config, and lifecycle safety."
+    - path: "app/src/main/AndroidManifest.xml"
+      instructions: "Verify least-privilege permissions (no INTERNET permission), disabled backups, disabled cleartext traffic, exported component restrictions, and targetSdk compliance."
+    - path: "app/src/main/assets/www/**"
+      instructions: "Audit for DOM XSS, Content Security Policy compliance, Trusted Types, unsafe innerHTML/eval sinks, and localStorage deserialization validation."
