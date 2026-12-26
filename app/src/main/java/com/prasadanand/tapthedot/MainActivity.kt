@@ -58,7 +58,7 @@ class MainActivity : AppCompatActivity() {
                     currentWebView.evaluateJavascript(
                         "(function(){return window.__tapTheDotHandleBack ? window.__tapTheDotHandleBack() : 'exit';})();"
                     ) { result ->
-                        if (result != "\"handled\"") {
+                        if (!isFinishing && !isDestroyed && result != "\"handled\"") {
                             finish()
                         }
                     }

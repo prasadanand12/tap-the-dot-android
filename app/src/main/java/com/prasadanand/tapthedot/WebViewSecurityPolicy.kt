@@ -14,6 +14,12 @@ object WebViewSecurityPolicy {
     const val APP_ASSET_PATH_PREFIX = "/assets/www/"
     const val APP_INITIAL_URL = "https://$APP_ASSET_HOST${APP_ASSET_PATH_PREFIX}index.html"
 
+    val ALLOWED_ASSET_PATHS: Set<String> = setOf(
+        "${APP_ASSET_PATH_PREFIX}index.html",
+        "${APP_ASSET_PATH_PREFIX}styles.css",
+        "${APP_ASSET_PATH_PREFIX}game.js"
+    )
+
     const val CONTENT_SECURITY_POLICY =
         "default-src 'none'; " +
             "script-src 'self'; " +
@@ -62,16 +68,11 @@ object WebViewSecurityPolicy {
         if (uri.rawQuery != null || uri.rawFragment != null) return false
 
         val rawPath = uri.rawPath ?: return false
-        if (rawPath.contains('\\') || rawPath.contains("//")) return false
-        if (rawPath.lowercase(Locale.ROOT).contains("%2e")) return false
-        if (!rawPath.startsWith(APP_ASSET_PATH_PREFIX) || rawPath.length <= APP_ASSET_PATH_PREFIX.length) {
-            return false
-        }
+        if (rawPath.contains('%') || rawPath.contains('\\') || rawPath.contains("//")) return false
+        if (rawPath !in ALLOWED_ASSET_PATHS) return false
 
         val decodedPath = uri.path ?: return false
-        if (!decodedPath.startsWith(APP_ASSET_PATH_PREFIX)) return false
-        val segments = decodedPath.split('/')
-        if (segments.any { it == ".." || it == "." }) return false
+        if (decodedPath !in ALLOWED_ASSET_PATHS) return false
 
         return true
     }

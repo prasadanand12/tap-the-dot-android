@@ -34,6 +34,8 @@ class WebViewSecurityPolicyTest {
         assertFalse(WebViewSecurityPolicy.isAllowedAppUrl("https://appassets.androidplatform.net@evil.com/assets/www/index.html"))
         assertFalse(WebViewSecurityPolicy.isAllowedAppUrl("https://appassets.androidplatform.net:8443/assets/www/index.html"))
         assertFalse(WebViewSecurityPolicy.isAllowedAppUrl("https://appassets.androidplatform.net/assets/www/"))
+        assertFalse(WebViewSecurityPolicy.isAllowedAppUrl("https://appassets.androidplatform.net/assets/www/unknown.js"))
+        assertFalse(WebViewSecurityPolicy.isAllowedAppUrl("https://appassets.androidplatform.net/assets/www/index%2ehtml"))
         assertFalse(WebViewSecurityPolicy.isAllowedAppUrl("https://appassets.androidplatform.net/assets/other/secret.txt"))
         assertFalse(WebViewSecurityPolicy.isAllowedAppUrl("https://appassets.androidplatform.net/assets/www/../secret.txt"))
         assertFalse(WebViewSecurityPolicy.isAllowedAppUrl("https://appassets.androidplatform.net/assets/www/%2e%2e/secret.txt"))
