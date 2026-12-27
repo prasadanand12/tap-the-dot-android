@@ -866,25 +866,39 @@ button {
 .lb-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .lb-rank {
   font-weight: 800;
   color: #fbbf24;
-  width: 22px;
+  min-width: 22px;
+  white-space: nowrap;
 }
 
 .lb-score {
   font-weight: 800;
   color: #f8fafc;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .lb-meta {
   font-size: 0.78rem;
   color: #94a3b8;
   text-align: right;
+}
+
+@media (max-width: 420px) {
+  .lb-row {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .lb-meta {
+    font-size: 0.73rem;
+  }
 }
 
 /* 15. Achievements grid */
